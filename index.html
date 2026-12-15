@@ -70,6 +70,7 @@ button,input{font:inherit;color:inherit}
 .world{height:clamp(340px,54svh,580px);display:flex;position:relative;transition:height .5s cubic-bezier(.2,.8,.2,1)}
 .scene{flex:1 1 0;position:relative;overflow:hidden;min-height:0}
 .scene canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;touch-action:manipulation}
+.game,.game *{-webkit-tap-highlight-color:transparent}
 .ko{position:absolute;right:0;top:50px;font-weight:900;font-size:clamp(40px,7vw,96px);letter-spacing:-.06em;line-height:.8;color:var(--cherry);opacity:0;transform:scale(1.6) rotate(-6deg);transition:opacity .2s .5s,transform .35s .5s cubic-bezier(.2,1.6,.4,1);pointer-events:none}
 .ko.on{opacity:1;transform:rotate(-6deg)}
 .tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;padding:4px 8px;font-size:13px;font-weight:500;text-transform:uppercase;white-space:nowrap;transform:translate(14px,14px);display:none;z-index:3}
@@ -631,10 +632,14 @@ function build(){
  const camP=new T.Vector3(),camT=new T.Vector3(),goalP=new T.Vector3(),goalT=new T.Vector3(),bx=new T.Box3(),v=new T.Vector3();
  const cTunic=new T.Color(C.tunic),cWhite=new T.Color(0xffffff);
 
+ let drawn=false;
  function resize(){
   const w=SC.clientWidth,h=SC.clientHeight;if(w<8||h<8)return;
-  const px=w>=560?3:2;R.setSize(Math.ceil(w/px),Math.ceil(h/px),false);
+  const px=w>=560?3:2,cw=Math.ceil(w/px),ch=Math.ceil(h/px);
+  if(CV.width!==cw||CV.height!==ch)R.setSize(cw,ch,false);
   aspect=w/h;cam.aspect=aspect;cam.updateProjectionMatrix();
+  /* resizing wipes the canvas, so redraw before the browser paints or it flashes empty */
+  if(drawn)R.render(scene,cam);
  }
  const ro=new ResizeObserver(resize);ro.observe(SC);resize();
 
@@ -715,7 +720,7 @@ function build(){
 
  let last=performance.now(),vis=true;
  const io=new IntersectionObserver(en=>{vis=en[0].isIntersecting});io.observe(SC);
- function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(vis){update(dt);R.render(scene,cam)}requestAnimationFrame(frame)}
+ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(vis){update(dt);R.render(scene,cam);drawn=true}requestAnimationFrame(frame)}
  requestAnimationFrame(frame);
 }
 
