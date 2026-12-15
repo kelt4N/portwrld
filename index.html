@@ -84,10 +84,10 @@ button,input{font:inherit;color:inherit}
 .world{height:clamp(340px,54svh,580px);display:flex;position:relative;transition:height .5s cubic-bezier(.2,.8,.2,1)}
 .scene{flex:1 1 0;position:relative;overflow:hidden;min-height:0}
 .scene canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;touch-action:manipulation}
-.tag{position:absolute;left:0;top:6px;pointer-events:none;display:grid;gap:6px;max-width:min(40ch,60%)}
-.tname{margin:0;font-weight:800;letter-spacing:-.05em;line-height:.9;font-size:clamp(24px,3vw,40px)}
+.tag{position:absolute;left:0;top:6px;pointer-events:none;display:grid;gap:8px;max-width:min(520px,60%)}
+.tname{text-wrap:balance;margin:0;font-weight:800;letter-spacing:-.05em;line-height:.9;font-size:clamp(24px,3vw,40px)}
 .tag{transition:opacity .3s}.world.open .tag{opacity:0}
-@media(max-width:760px){.tag{max-width:none;right:0;gap:16px}}
+@media(max-width:760px){.tag{max-width:none;right:104px;gap:8px}}
 .ko{position:absolute;right:0;top:50px;font-weight:900;font-size:clamp(40px,7vw,96px);letter-spacing:-.06em;line-height:.8;color:var(--cherry);opacity:0;transform:scale(1.6) rotate(-6deg);transition:opacity .2s .5s,transform .35s .5s cubic-bezier(.2,1.6,.4,1);pointer-events:none}
 .ko.on{opacity:1;transform:rotate(-6deg)}
 .tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;padding:4px 8px;font-size:13px;font-weight:500;text-transform:uppercase;white-space:nowrap;transform:translate(14px,14px);display:none;z-index:3}
@@ -192,7 +192,7 @@ button,input{font:inherit;color:inherit}
 <div class="world" id="world">
  <div class="scene" id="scene">
   <canvas id="cv" role="img" aria-label="A low-poly adventurer in reading glasses with a sword, backpack, potion, gauntlet and skateboard. Use the inventory bar to open each one."></canvas>
-  <div class="tag"><p class="tname">custom demo</p><span class="lab">[ We make a totally custom interactive portfolio for you ]</span></div>
+  <div class="tag"><p class="tname">custom interactive portfolio for you</p><span class="lab">[ Demo with sample work ]</span></div>
   <div class="ko" id="ko" aria-hidden="true">K.O.</div>
   <div class="tip" id="tip"></div>
   <p class="nogl lab" id="nogl" hidden>The 3D character needs WebGL. The inventory bar still opens every project.</p>
