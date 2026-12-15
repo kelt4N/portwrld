@@ -48,11 +48,12 @@ button,input{font:inherit;color:inherit}
 .top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start;padding-block:14px;font-size:13px;line-height:1.15;text-transform:uppercase;font-weight:500}
 .top a{text-decoration:none;display:inline-block;padding-block:15px;margin-block:-13px}
 .top a:hover{text-decoration:underline}
+.top .brand{font-size:clamp(22px,2.4vw,30px);font-weight:900;letter-spacing:-.06em;text-transform:none;line-height:1;padding-block:11px;margin-block:-13px}
 .top .mid{justify-self:center}
 .top .end{justify-self:end;text-align:right}
 @media(max-width:600px){.top{grid-template-columns:1fr auto}.top .mid{display:none}}
 </style>
-<header class="wrap top"><a href="#">portwrld inc.™</a><span class="mid">Early access<br><a href="#apply">Apply now</a></span><span class="end">NZ [ <span id="clock">--:--</span> ]</span></header>
+<header class="wrap top"><a class="brand" href="#">portwrld inc.™</a><span class="mid">Early access<br><a href="#apply">Apply now</a></span><span class="end">NZ [ <span id="clock">--:--</span> ]</span></header>
 
 <style>
 .hero{border-bottom:1px solid var(--rule);padding:clamp(10px,2vh,24px) max(4vw,16px) clamp(30px,5vh,60px);display:grid;justify-items:center;gap:clamp(20px,3.4vh,36px)}
@@ -64,22 +65,7 @@ button,input{font:inherit;color:inherit}
 .hd .w{position:relative;display:inline-block;white-space:nowrap}
 .hd .c{display:inline-block;transform:translateY(var(--y)) rotate(var(--r));animation:jit .5s steps(1) infinite;animation-delay:var(--d)}
 @keyframes jit{50%{transform:translateY(calc(var(--y) + .014em)) rotate(calc(var(--r) + 1.8deg))}}
-.pop{position:absolute;overflow:hidden;pointer-events:none;-webkit-text-stroke:0}
-.pop svg{display:block;width:100%}
-.pop svg *{vector-effect:non-scaling-stroke}
-.pop .l{fill:#fff;stroke:#0d0d0d;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.pop .n{fill:none;stroke:#0d0d0d;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.pop .k{fill:#0d0d0d}
-.up{left:var(--x);bottom:.71em;width:var(--s)}
-.up svg{animation:upp 6.5s var(--d) ease-in-out infinite}
-@keyframes upp{0%,62%{transform:translateY(0)}66%{transform:translateY(22%)}70%,80%{transform:translateY(0)}86%,94%{transform:translateY(104%)}}
-.dn{left:var(--x);top:.8em;width:.62em}
-.dn svg{transform-origin:50% 0;animation:dnn 7.5s -1s ease-in-out infinite}
-@keyframes dnn{0%,100%{transform:rotate(-7deg)}25%{transform:rotate(7deg)}50%{transform:rotate(-7deg)}62%{transform:rotate(4deg)}70%,82%{transform:translateY(-104%)}90%{transform:rotate(5deg)}}
-.sd{left:calc(100% - .04em);top:.02em;width:.52em}
-.sd svg{animation:sdd 5.5s -2s ease-in-out infinite}
-@keyframes sdd{0%,55%,100%{transform:translateX(0) rotate(3deg)}22%{transform:translateX(-10%) rotate(-3deg)}68%,84%{transform:translateX(-106%)}}
-@media(max-width:760px){.dn{display:none}}
+.cta .lab{text-wrap:balance;max-width:90vw}
 .cta .fizz{font-size:18px;min-height:60px;padding:14px 34px}
 .world{height:clamp(340px,54svh,580px);display:flex;position:relative;transition:height .5s cubic-bezier(.2,.8,.2,1)}
 .scene{flex:1 1 0;position:relative;overflow:hidden;min-height:0}
@@ -207,9 +193,9 @@ button,input{font:inherit;color:inherit}
 </div>
  </div>
  <div class="cta">
-  <h1 class="hd" aria-label="bring your work to life."><span class="hdin" aria-hidden="true"><span class="w"><span class="c" style="--r:-1.8deg;--y:-0.024em;--d:-0.00s">b</span><span class="c" style="--r:-4.3deg;--y:0.003em;--d:-0.25s">r</span><span class="c" style="--r:0.8deg;--y:0.029em;--d:-0.12s">i</span><span class="c" style="--r:-4.6deg;--y:-0.005em;--d:-0.00s">n</span><span class="c" style="--r:-2.6deg;--y:0.004em;--d:-0.00s">g</span><span class="pop dn" style="--x:28%"><svg viewBox="-4 0 108 90" aria-hidden="true"><path class="n" d="M14 28L5 58M86 28l9 28"/><circle class="l" cx="4" cy="62" r="5.5"/><circle class="l" cx="96" cy="60" r="5.5"/><path class="l" d="M12-2c-2 46 18 70 38 70s40-24 38-70"/><path class="n" d="M43 68l-3 13M50 69v15M57 68l3 13"/><circle class="k" cx="38" cy="38" r="4"/><circle class="k" cx="61" cy="38" r="4"/><path class="n" d="M39 23q11-11 23 0"/></svg></span></span> <span class="w"><span class="c" style="--r:3.3deg;--y:-0.026em;--d:-0.12s">y</span><span class="c" style="--r:1.3deg;--y:0.006em;--d:-0.00s">o</span><span class="c" style="--r:0.8deg;--y:-0.007em;--d:-0.12s">u</span><span class="c" style="--r:-4.5deg;--y:0.025em;--d:-0.25s">r</span><span class="pop up" style="--x:14%;--s:.84em;--d:0s"><svg viewBox="0 -4 120 96" aria-hidden="true"><path class="n" d="M60 15C57 3 67-2 72 6"/><circle class="l" cx="73" cy="8" r="4.5"/><path class="l" d="M14 94C11 42 35 15 60 15s49 27 46 79"/><circle class="k" cx="46" cy="48" r="4"/><circle class="k" cx="72" cy="46" r="4"/><path class="n" d="M47 62q12 13 27-2"/></svg></span></span> <span class="w"><span class="c" style="--r:-0.8deg;--y:0.003em;--d:-0.25s">w</span><span class="c" style="--r:0.6deg;--y:0.013em;--d:-0.00s">o</span><span class="c" style="--r:0.8deg;--y:0.010em;--d:-0.25s">r</span><span class="c" style="--r:-4.0deg;--y:0.015em;--d:-0.00s">k</span><span class="pop up" style="--x:24%;--s:.7em;--d:-2.6s"><svg viewBox="0 8 102 78" aria-hidden="true"><path class="n" d="M22 48L9 26M78 48l14-24"/><circle class="l" cx="8" cy="23" r="5.5"/><circle class="l" cx="93" cy="21" r="5.5"/><path class="l" d="M20 88V36q0-14 14-14h32q14 0 14 14v52"/><circle class="k" cx="40" cy="42" r="3.5"/><circle class="k" cx="60" cy="42" r="3.5"/><path class="k" d="M42 53q8 11 17 0z"/></svg></span></span> <span class="w"><span class="c" style="--r:1.2deg;--y:-0.000em;--d:-0.37s">t</span><span class="c" style="--r:2.8deg;--y:-0.002em;--d:-0.37s">o</span></span> <span class="w"><span class="c" style="--r:-1.4deg;--y:-0.018em;--d:-0.12s">l</span><span class="c" style="--r:2.0deg;--y:-0.018em;--d:-0.25s">i</span><span class="c" style="--r:0.3deg;--y:0.026em;--d:-0.37s">f</span><span class="c" style="--r:-2.1deg;--y:0.034em;--d:-0.00s">e</span><span class="c" style="--r:0.1deg;--y:-0.023em;--d:-0.25s">.</span><span class="pop sd"><svg viewBox="0 0 70 120" aria-hidden="true"><g transform="translate(84 0) scale(-1 1)"><path class="l" d="M86 18C42 8 20 38 26 66c4 20 30 34 60 32"/><circle class="l" cx="46" cy="50" r="11"/><circle class="k" cx="43" cy="52" r="4.5"/><path class="n" d="M40 74q10 9 22 2"/><path class="n" d="M52 20q-6-12 4-16M62 18q-2-10 8-12"/></g></svg></span></span></span></h1>
+  <h1 class="hd" aria-label="bring your work to life."><span class="hdin" aria-hidden="true"><span class="w"><span class="c" style="--r:-1.8deg;--y:-0.024em;--d:-0.00s">b</span><span class="c" style="--r:-4.3deg;--y:0.003em;--d:-0.25s">r</span><span class="c" style="--r:0.8deg;--y:0.029em;--d:-0.12s">i</span><span class="c" style="--r:-4.6deg;--y:-0.005em;--d:-0.00s">n</span><span class="c" style="--r:-2.6deg;--y:0.004em;--d:-0.00s">g</span></span> <span class="w"><span class="c" style="--r:3.3deg;--y:-0.026em;--d:-0.12s">y</span><span class="c" style="--r:1.3deg;--y:0.006em;--d:-0.00s">o</span><span class="c" style="--r:0.8deg;--y:-0.007em;--d:-0.12s">u</span><span class="c" style="--r:-4.5deg;--y:0.025em;--d:-0.25s">r</span></span> <span class="w"><span class="c" style="--r:-0.8deg;--y:0.003em;--d:-0.25s">w</span><span class="c" style="--r:0.6deg;--y:0.013em;--d:-0.00s">o</span><span class="c" style="--r:0.8deg;--y:0.010em;--d:-0.25s">r</span><span class="c" style="--r:-4.0deg;--y:0.015em;--d:-0.00s">k</span></span> <span class="w"><span class="c" style="--r:1.2deg;--y:-0.000em;--d:-0.37s">t</span><span class="c" style="--r:2.8deg;--y:-0.002em;--d:-0.37s">o</span></span> <span class="w"><span class="c" style="--r:-1.4deg;--y:-0.018em;--d:-0.12s">l</span><span class="c" style="--r:2.0deg;--y:-0.018em;--d:-0.25s">i</span><span class="c" style="--r:0.3deg;--y:0.026em;--d:-0.37s">f</span><span class="c" style="--r:-2.1deg;--y:0.034em;--d:-0.00s">e</span><span class="c" style="--r:0.1deg;--y:-0.023em;--d:-0.25s">.</span></span></span></h1>
   <a class="fizz" href="#apply">Apply for early access</a>
-  <span class="lab mute">Creative interactive portfolio made for you</span>
+  <span class="lab mute">Get a creative interactive portfolio made for you</span>
  </div>
 </section>
 
