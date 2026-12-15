@@ -84,9 +84,10 @@ button,input{font:inherit;color:inherit}
 .world{height:clamp(340px,54svh,580px);display:flex;position:relative;transition:height .5s cubic-bezier(.2,.8,.2,1)}
 .scene{flex:1 1 0;position:relative;overflow:hidden;min-height:0}
 .scene canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;touch-action:manipulation}
-.tag{position:absolute;left:0;top:6px;pointer-events:none;display:grid;gap:6px}
+.tag{position:absolute;left:0;top:6px;pointer-events:none;display:grid;gap:6px;max-width:min(40ch,60%)}
 .tname{margin:0;font-weight:800;letter-spacing:-.05em;line-height:.9;font-size:clamp(24px,3vw,40px)}
 .tag{transition:opacity .3s}.world.open .tag{opacity:0}
+@media(max-width:760px){.tag{max-width:none;right:0;gap:16px}}
 .ko{position:absolute;right:0;top:50px;font-weight:900;font-size:clamp(40px,7vw,96px);letter-spacing:-.06em;line-height:.8;color:var(--cherry);opacity:0;transform:scale(1.6) rotate(-6deg);transition:opacity .2s .5s,transform .35s .5s cubic-bezier(.2,1.6,.4,1);pointer-events:none}
 .ko.on{opacity:1;transform:rotate(-6deg)}
 .tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;padding:4px 8px;font-size:13px;font-weight:500;text-transform:uppercase;white-space:nowrap;transform:translate(14px,14px);display:none;z-index:3}
@@ -164,6 +165,7 @@ button,input{font:inherit;color:inherit}
 .grid.copy{grid-template-columns:1fr}
 .world.full .grid.copy{grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))}
 .copy .card{border-top:1px solid var(--ink);padding-top:10px}
+@media(max-width:760px){.world:not(.full) .grid:not(.copy):not(.small){grid-template-columns:repeat(2,minmax(0,1fr))}.pin{gap:10px;padding-top:4px}.intro{min-height:64px}}
 .copy .card q{font-size:clamp(22px,2.6vw,34px);font-weight:800;letter-spacing:-.04em;line-height:1;quotes:none}
 .hud{display:grid;grid-template-columns:1fr auto 1fr;grid-template-areas:"hp inv hint";align-items:center;gap:10px 16px;padding:10px 0 0;border-top:1px solid var(--ink)}
 .hp{grid-area:hp;display:flex;align-items:center;gap:8px}
@@ -180,7 +182,8 @@ button,input{font:inherit;color:inherit}
 .slot[aria-pressed=true]{transform:translateY(-5px);box-shadow:0 5px 0 var(--cherry)}
 .dead .slot{border-style:dashed}
 .hint{grid-area:hint;display:flex;justify-content:flex-end;align-items:center;gap:10px;text-align:right}
-#revive{min-height:44px;padding:6px 16px;border:1.5px solid var(--ink);border-radius:999px;background:var(--cherry);color:#fff;font-weight:800;cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+#revive{min-height:44px;padding:6px 16px;border:1.5px solid var(--ink);border-radius:999px;background:var(--cherry);color:#fff;font-weight:800;cursor:pointer;box-shadow:0 3px 0 var(--ink);flex:none;white-space:nowrap}
+@media(max-width:600px){.dead #hint{display:none}}
 @media(max-width:820px){.hud{grid-template-columns:auto 1fr;grid-template-areas:"inv inv" "hp hint"}.inv{justify-content:center}}
 </style>
 <main>
@@ -189,7 +192,7 @@ button,input{font:inherit;color:inherit}
 <div class="world" id="world">
  <div class="scene" id="scene">
   <canvas id="cv" role="img" aria-label="A low-poly adventurer in reading glasses with a sword, backpack, potion, gauntlet and skateboard. Use the inventory bar to open each one."></canvas>
-  <div class="tag"><p class="tname">otis hale</p><span class="lab">[ Sample artist<span class="xs"> · illustrator + copywriter</span> ]</span></div>
+  <div class="tag"><p class="tname">custom demo</p><span class="lab">[ We make a totally custom interactive portfolio for you ]</span></div>
   <div class="ko" id="ko" aria-hidden="true">K.O.</div>
   <div class="tip" id="tip"></div>
   <p class="nogl lab" id="nogl" hidden>The 3D character needs WebGL. The inventory bar still opens every project.</p>
@@ -654,8 +657,9 @@ function build(){
    const V=dead?[[.25,1,.9],5]:VIEW[sel],f=Math.max(1,.72/aspect);
    goalP.set(V[0][0],V[0][1],V[0][2]).normalize().multiplyScalar(V[1]*f).add(goalT);
   }else{
-   const Hm=dead?DEAD:HOME,f=Math.max(dead?1:.8,(dead?1.35:1.05)/aspect);
+   const Hm=dead?DEAD:HOME,f=Math.max(dead?1:.8,(dead?1.35:1.05)/aspect)*(!dead&&aspect<1.15?1.16:1);
    goalT.copy(Hm[1]);goalP.copy(Hm[0]).sub(Hm[1]).multiplyScalar(f).add(Hm[1]);
+   if(!dead&&aspect<1.15){goalT.y+=.46;goalP.y+=.46}
   }
  }
  goal();camP.copy(goalP);camT.copy(goalT);
